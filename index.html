@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<!-- ============================================================
+     EDIT THIS: page title shown in the browser tab + search results
+     ============================================================ -->
+<title>Isaac Jung</title>
+<meta name="description" content="Isaac Jung. Statistics and machine learning at Carnegie Mellon." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<style>
+  :root {
+    --paper:   #f6f4ee;   /* warm paper background */
+    --ink:     #16151a;   /* near-black text       */
+    --muted:   #6f6c63;   /* secondary text        */
+    --line:    #ddd9cf;   /* hairline dividers     */
+    --accent:  #2536d8;   /* cobalt                */
+    --accent-soft: #2536d818;
+    --max: 720px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Inter", system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    padding: 0 24px;
+  }
+
+  .wrap { max-width: var(--max); margin: 0 auto; }
+
+  /* ---- status line (the mono signature) ---- */
+  .status {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 13px;
+    letter-spacing: 0.02em;
+    color: var(--muted);
+    padding: 40px 0 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .status .dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 0 var(--accent);
+    animation: pulse 2.6s infinite;
+  }
+  @keyframes pulse {
+    0%   { box-shadow: 0 0 0 0 var(--accent-soft); }
+    70%  { box-shadow: 0 0 0 9px transparent; }
+    100% { box-shadow: 0 0 0 0 transparent; }
+  }
+
+  /* ---- hero ---- */
+  .hero { padding: 60px 0 72px; }
+  .hero h1 {
+    font-family: "Instrument Serif", serif;
+    font-weight: 400;
+    font-size: clamp(64px, 16vw, 132px);
+    line-height: 0.92;
+    letter-spacing: -0.01em;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero p {
+    margin-top: 28px;
+    max-width: 46ch;
+    font-size: 19px;
+    color: var(--ink);
+  }
+
+  /* ---- generic section ---- */
+  .block { padding: 48px 0; border-top: 1px solid var(--line); }
+  .eyebrow {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+
+  .prose { max-width: 56ch; color: var(--ink); }
+  .prose + .prose { margin-top: 16px; }
+
+  /* ---- work list ---- */
+  .work { list-style: none; }
+  .work li { border-bottom: 1px solid var(--line); }
+  .work li:first-child { border-top: 1px solid var(--line); }
+  .work a {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: 22px 4px;
+    color: var(--ink);
+    text-decoration: none;
+    transition: padding-left 0.25s ease, color 0.2s ease;
+  }
+  .work a:hover, .work a:focus-visible {
+    padding-left: 16px;
+    color: var(--accent);
+  }
+  .work .name {
+    font-family: "Instrument Serif", serif;
+    font-size: 28px;
+    line-height: 1.1;
+  }
+  .work .meta {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  /* ---- contact links ---- */
+  .links { display: flex; flex-wrap: wrap; gap: 10px 28px; }
+  .links a {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1.5px solid var(--accent);
+    padding-bottom: 1px;
+    transition: color 0.2s ease;
+  }
+  .links a:hover, .links a:focus-visible { color: var(--accent); }
+
+  footer {
+    padding: 56px 0 64px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* ---- accessibility ---- */
+  a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+  <!-- ============================================================
+       STATUS LINE  — change to whatever you're up to right now
+       ============================================================ -->
+  <div class="status">
+    <span class="dot" aria-hidden="true"></span>
+    <span id="status-text">Researching LLM safety at Carnegie Mellon</span>
+  </div>
+
+  <!-- ============================================================
+       HERO  — your name + one line about you
+       The <em> wraps the word you want highlighted in cobalt
+       ============================================================ -->
+  <header class="hero">
+    <h1>Isaac<br /><em>Jung</em></h1>
+    <p>Statistics and machine learning at Carnegie Mellon. I work on AI safety evaluation, quantitative research, and turning messy data into things people can actually use.</p>
+  </header>
+
+  <!-- ============================================================
+       SELECTED WORK  — add / remove <li> blocks freely
+       Replace href="#" with real links
+       ============================================================ -->
+  <section class="block">
+    <p class="eyebrow">Selected work</p>
+    <ul class="work">
+      <li>
+        <a href="#">
+          <span class="name">LLM Safety &amp; Benchmarking</span>
+          <span class="meta">2026 · Research</span>
+        </a>
+      </li>
+      <li>
+        <a href="#">
+          <span class="name">Combinatory Logic Research</span>
+          <span class="meta">2026 · Mathematics</span>
+        </a>
+      </li>
+      <li>
+        <a href="#">
+          <span class="name">Business Technology Group</span>
+          <span class="meta">2026 · Data Analysis</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ============================================================
+       ABOUT  — a short paragraph or two
+       ============================================================ -->
+  <section class="block">
+    <p class="eyebrow">About</p>
+    <p class="prose">I study statistics and machine learning at Carnegie Mellon, based between Pittsburgh and Chino Hills, California. My work spans AI safety evaluation, mathematics research in combinatory logic, and data analysis for research and nonprofit teams.</p>
+    <p class="prose">Outside of that I'm interested in economics, philosophy, poker, and playing cello.</p>
+  </section>
+
+  <!-- ============================================================
+       CONTACT  — swap in your real links
+       ============================================================ -->
+  <section class="block">
+    <p class="eyebrow">Elsewhere</p>
+    <div class="links">
+      <a href="mailto:iwjung@andrew.cmu.edu">Email</a>
+      <a href="https://github.com/isaacjung72">GitHub</a>
+      <a href="https://linkedin.com/in/isaacwjung">LinkedIn</a>
+    </div>
+  </section>
+
+  <footer>
+    <!-- the year updates itself -->
+    © <span id="year"></span> Isaac Jung
+  </footer>
+
+</div>
+
+<script>
+  // auto-update the footer year so you never have to
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
